@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#7a1226" />
+  <title>Zeeshan Neyaz &amp; Areebah Ahmed — Nikah Invitation</title>
+  <link rel="icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <!-- Editorial & Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/config.js"></script>
+</head>
+<body>
+  <!-- Cover Gate (Opening Screen) -->
+  <div id="cover-gate" class="cover-gate" role="dialog" aria-label="Invitation Cover">
+    <img id="cover-bg" class="cover-bg" src="/images/thasneem-farhab-cover-bg.jpg" alt="" aria-hidden="true" />
+    <div class="cover-frame" aria-hidden="true"></div>
+
+    <div class="cover-inner">
+      <div class="cover-monogram" aria-hidden="true">
+        <span id="cover-mono-left" class="mono-letter">Z</span>
+        <span class="mono-amp">&amp;</span>
+        <span id="cover-mono-right" class="mono-letter">A</span>
+      </div>
+
+      <div class="cover-names-block">
+        <p id="cover-groom" class="cover-name"></p>
+        <p id="cover-connector" class="cover-weds"></p>
+        <p id="cover-bride" class="cover-name"></p>
+        <p id="cover-dates" class="cover-dates"></p>
+      </div>
+
+      <div class="cover-rule" aria-hidden="true"></div>
+
+      <div class="cover-ayah-block">
+        <p id="cover-ar-1" class="cover-arabic" dir="rtl"></p>
+        <p id="cover-ar-2" class="cover-arabic" dir="rtl"></p>
+        <p id="cover-translation" class="cover-translation"></p>
+      </div>
+
+      <button id="open-invite-btn" type="button" class="btn-editorial btn-cover">
+        <span class="btn-label">Open Invitation</span>
+        <svg class="btn-arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+          <path d="M1 5h13M10.5 1.5L14.5 5l-4 3.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation -->
+  <main id="invitation-main" class="invitation-main is-hidden">
+    <!-- Persistent Responsive Floral Background + Petals -->
+    <div class="bg-stage" aria-hidden="true">
+      <img id="page-bg-img" class="page-bg-img" src="/images/bg-desktop.jpg" alt="" />
+      <div id="petals-layer" class="petals-layer"></div>
+    </div>
+
+    <!-- Floating Audio Control -->
+    <button id="audio-toggle" type="button" class="audio-toggle" aria-label="Toggle background music" aria-pressed="false">
+      <span class="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span id="audio-label" class="audio-label">Sound</span>
+    </button>
+    <audio id="bg-audio" loop preload="auto"></audio>
+
+    <div class="editorial-shell">
+      <!-- Section 01: Bismillah & Prologue -->
+      <section class="section section-prologue" aria-label="Introduction">
+        <div class="prologue-body">
+          <p class="bismillah-ar reveal" dir="rtl" data-delay="80">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+          <p class="bismillah-en reveal" data-delay="160">
+            In the Name of Allah<br />
+            The Most Gracious &amp; The Most Merciful
+          </p>
+
+          <h2 class="prologue-heading reveal" data-delay="220">You Are Cordially Invited</h2>
+
+          <p id="main-message" class="prologue-message reveal" data-delay="300"></p>
+        </div>
+
+        <a href="#section-couple" class="scroll-cue reveal" data-delay="380" aria-label="Scroll to couple details">
+          <span class="scroll-cue-text">Continue</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- Section 02: Sacred Verse & Couple Diptych -->
+      <section id="section-couple" class="section section-couple" aria-label="The Couple">
+        <blockquote class="epigraph reveal" data-delay="100">
+          <p id="ayah-ar" class="epigraph-ar" dir="rtl"></p>
+          <footer id="ayah-en" class="epigraph-en"></footer>
+        </blockquote>
+
+        <div class="couple-diptych reveal" data-delay="200">
+          <div class="couple-person couple-groom">
+            <span class="person-role">The Groom</span>
+            <h1 id="groom-name" class="person-name"></h1>
+            <p id="groom-parents" class="person-parents"></p>
+            <p id="groom-phone-wrap" class="person-phone"></p>
+          </div>
+
+          <div class="couple-ampersand" aria-hidden="true">
+            <span class="amp-rule"></span>
+            <span class="amp-glyph">&amp;</span>
+            <span class="amp-rule"></span>
+          </div>
+
+          <div class="couple-person couple-bride">
+            <span class="person-role">The Bride</span>
+            <h1 id="bride-name" class="person-name"></h1>
+            <p id="bride-parents" class="person-parents"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 03: Ceremonies (Nikah & Walima) -->
+      <section class="section section-ceremonies" aria-label="Ceremonies">
+        <div class="ceremonies-grid">
+          <!-- I. Nikah -->
+          <article class="ceremony-sheet reveal" data-delay="100">
+            <header class="ceremony-head">
+              <span class="ceremony-numeral">I</span>
+              <div>
+                <h2 id="nikah-title" class="ceremony-title">Nikah</h2>
+                <p class="ceremony-subtitle">Sacred Solemnization</p>
+              </div>
+            </header>
+
+            <div class="ceremony-date-block">
+              <span id="nikah-day-num" class="date-big">29</span>
+              <div class="date-meta">
+                <span id="nikah-weekday" class="date-weekday"></span>
+                <span id="nikah-month-year" class="date-month"></span>
+                <span id="nikah-time" class="date-time"></span>
+              </div>
+            </div>
+
+            <div class="ceremony-venue">
+              <p id="nikah-venue" class="venue-name"></p>
+              <p id="nikah-city" class="venue-address"></p>
+            </div>
+
+            <div class="ceremony-actions">
+              <a id="nikah-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-outline">
+                <svg class="btn-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 14.5s4.5-4.4 4.5-8a4.5 4.5 0 10-9 0c0 3.6 4.5 8 4.5 8z" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="8" cy="6.5" r="1.4" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <span>Directions</span>
+              </a>
+
+              <div class="cal-dropdown" data-cal="nikah">
+                <button type="button" class="btn-editorial btn-solid cal-trigger" aria-expanded="false" aria-haspopup="menu">
+                  <svg class="btn-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="2" y="3.2" width="12" height="10.8" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M2 6.5h12M5.2 1.8v2.5M10.8 1.8v2.5" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                  <span>Add to Calendar</span>
+                </button>
+                <div class="cal-menu" role="menu" hidden>
+                  <a id="nikah-gcal" role="menuitem" href="#" target="_blank" rel="noopener noreferrer" class="cal-item">Google Calendar</a>
+                  <a id="nikah-ics" role="menuitem" href="#" download="zeeshan-areebah-nikah.ics" class="cal-item">Apple / Outlook (.ics)</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- II. Walima -->
+          <article class="ceremony-sheet reveal" data-delay="220">
+            <header class="ceremony-head">
+              <span class="ceremony-numeral">II</span>
+              <div>
+                <h2 id="reception-title" class="ceremony-title">Reception</h2>
+                <p id="reception-subtitle" class="ceremony-subtitle">Taam-e-Walima</p>
+              </div>
+            </header>
+
+            <div class="ceremony-date-block">
+              <span id="reception-day-num" class="date-big">01</span>
+              <div class="date-meta">
+                <span id="reception-weekday" class="date-weekday"></span>
+                <span id="reception-month-year" class="date-month"></span>
+                <span id="reception-time" class="date-time"></span>
+              </div>
+            </div>
+
+            <div class="ceremony-venue">
+              <p id="reception-venue" class="venue-name"></p>
+              <p id="reception-address" class="venue-address"></p>
+            </div>
+
+            <div class="ceremony-actions">
+              <a id="reception-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-outline">
+                <svg class="btn-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 14.5s4.5-4.4 4.5-8a4.5 4.5 0 10-9 0c0 3.6 4.5 8 4.5 8z" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="8" cy="6.5" r="1.4" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <span>Directions</span>
+              </a>
+
+              <div class="cal-dropdown" data-cal="reception">
+                <button type="button" class="btn-editorial btn-solid cal-trigger" aria-expanded="false" aria-haspopup="menu">
+                  <svg class="btn-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="2" y="3.2" width="12" height="10.8" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M2 6.5h12M5.2 1.8v2.5M10.8 1.8v2.5" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                  <span>Add to Calendar</span>
+                </button>
+                <div class="cal-menu" role="menu" hidden>
+                  <a id="reception-gcal" role="menuitem" href="#" target="_blank" rel="noopener noreferrer" class="cal-item">Google Calendar</a>
+                  <a id="reception-ics" role="menuitem" href="#" download="zeeshan-areebah-walima.ics" class="cal-item">Apple / Outlook (.ics)</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 04: Countdown, Save the Date & RSVP -->
+      <section class="section section-finale" aria-label="Countdown and Save the Date">
+        <!-- Countdown Broadsheet -->
+        <div class="broadsheet reveal" data-delay="100">
+          <p id="countdown-heading" class="broadsheet-kicker">Counting Down to the Nikah</p>
+          <div class="countdown-grid" role="timer" aria-live="polite">
+            <div class="cd-unit">
+              <span id="cd-days" class="cd-num">00</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-hours" class="cd-num">00</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-mins" class="cd-num">00</span>
+              <span class="cd-label">Minutes</span>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-secs" class="cd-num">00</span>
+              <span class="cd-label">Seconds</span>
+            </div>
+          </div>
+          <p id="countdown-sub" class="broadsheet-sub"></p>
+        </div>
+
+        <!-- Summary Itinerary -->
+        <div class="itinerary-ledger reveal" data-delay="180">
+          <div class="ledger-col">
+            <p class="ledger-type" id="ledger-nikah-title">Nikah</p>
+            <p class="ledger-date" id="ledger-nikah-date"></p>
+            <p class="ledger-time" id="ledger-nikah-time"></p>
+            <p class="ledger-place" id="ledger-nikah-place"></p>
+          </div>
+          <div class="ledger-divider" aria-hidden="true"></div>
+          <div class="ledger-col">
+            <p class="ledger-type" id="ledger-rec-title">Reception</p>
+            <p class="ledger-date" id="ledger-rec-date"></p>
+            <p class="ledger-time" id="ledger-rec-time"></p>
+            <p class="ledger-place" id="ledger-rec-place"></p>
+          </div>
+        </div>
+
+        <!-- RSVP & Closing -->
+        <footer class="closing-note reveal" data-delay="240">
+          <p id="rsvp-heading" class="rsvp-kicker">RSVP</p>
+          <p id="rsvp-message" class="rsvp-text"></p>
+          <p id="closing-names" class="closing-names"></p>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
