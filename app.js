@@ -229,23 +229,33 @@
   });
 
   // --------------------------------------------------------------------------
-  // 6. Falling Petals
+  // 6. Falling Photorealistic Rose Petals (Original Smooth 2D Fall)
   // --------------------------------------------------------------------------
   function spawnPetals() {
     const layer = $('petals-layer');
     if (!layer || layer.children.length > 0) return;
-    const colors = ['#7a1226', '#4a0a16', '#9c2438', '#63101f', '#8e1b30'];
+    const petalAssets = [
+      '/images/petal-1.webp',
+      '/images/petal-2.webp',
+      '/images/petal-3.webp',
+      '/images/petal-4.webp',
+    ];
     for (let i = 0; i < 12; i++) {
-      const w = 8 + (i % 4) * 2.5;
-      const h = Math.round(w * 1.7);
+      const size = 18 + (i % 4) * 4;
       const el = document.createElement('div');
       el.className = 'petal';
+      el.style.width = `${size}px`;
       el.style.left = `${(i * 67 + 9) % 94 + 3}%`;
       el.style.setProperty('--dx', `${((i * 17 + 9) % 48) * (i % 2 === 0 ? 1 : -1)}px`);
       el.style.setProperty('--dr', `${(i % 2 === 0 ? 190 : -190) + ((i * 23) % 120)}deg`);
       el.style.setProperty('--dur', `${8 + (i % 5) * 1.2}s`);
       el.style.setProperty('--del', `${(i * 0.85) % 8}s`);
-      el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 20 35" fill="none"><path d="M10 1C17 5 19 14 16 23C14 29 10 34 10 34C10 34 6 29 4 23C1 14 3 5 10 1Z" fill="${colors[i % colors.length]}" opacity="0.72"/></svg>`;
+
+      const img = document.createElement('img');
+      img.src = petalAssets[i % petalAssets.length];
+      img.alt = '';
+      img.decoding = 'async';
+      el.appendChild(img);
       layer.appendChild(el);
     }
   }
@@ -269,7 +279,43 @@
   setInterval(updateCountdown, 1000);
 
   // --------------------------------------------------------------------------
-  // 8. Cover Gate Reveal & Scroll Observer
+  // 8. Style All Inline Numerals with Bodoni Moda Bold
+  // --------------------------------------------------------------------------
+  function formatInlineNumerals() {
+    const selectors = [
+      '.cover-dates',
+      '.date-month',
+      '.date-time',
+      '.venue-address',
+      '.broadsheet-sub',
+      '.ledger-date',
+      '.ledger-time',
+      '.ledger-place',
+    ];
+    selectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        const text = el.textContent;
+        if (!/\d/.test(text)) return;
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        text.replace(/\d+(?:[.:]\d+)*/g, (match, offset) => {
+          if (offset > last) frag.appendChild(document.createTextNode(text.slice(last, offset)));
+          const span = document.createElement('span');
+          span.className = 'num-bodoni';
+          span.textContent = match;
+          frag.appendChild(span);
+          last = offset + match.length;
+        });
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        el.textContent = '';
+        el.appendChild(frag);
+      });
+    });
+  }
+  formatInlineNumerals();
+
+  // --------------------------------------------------------------------------
+  // 9. Cover Gate Reveal & Scroll Observer
   // --------------------------------------------------------------------------
   const coverGate = $('cover-gate');
   const mainEl = $('invitation-main');
